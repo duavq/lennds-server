@@ -4,7 +4,7 @@
   "description": "",
   "main": "main.js",
   "scripts": {
-    "start": "node social-server.js .",
+    "start": "node social-server.js.",
     "build:win": "electron-builder --win nsis portable",
     "social-server": "node social-server.js"
   },
