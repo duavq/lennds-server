@@ -1,0 +1,63 @@
+{
+  "name": "lennds-launcher",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable",
+    "social-server": "node social-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^26.0.12"
+  },
+  "allowScripts": {
+    "electron@28.3.3": true
+  },
+  "productName": "Lennds",
+  "build": {
+    "appId": "com.lennds.launcher",
+    "productName": "Lennds",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release{,/**/*}",
+      "!node_modules/.cache{,/**/*}"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/lennds.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lennds",
+      "installerIcon": "assets/lennds.ico",
+      "uninstallerIcon": "assets/lennds.ico",
+      "installerHeaderIcon": "assets/lennds.ico"
+    }
+  }
+}
